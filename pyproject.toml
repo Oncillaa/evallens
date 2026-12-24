@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oncilla-evallens"
+version = "0.1.0"
+description = "Local case-aligned regression reports for saved prediction runs"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = []
+[project.scripts]
+evallens = "evallens.__main__:main"
+[tool.setuptools]
+packages = ["evallens"]

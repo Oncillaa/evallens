@@ -1,0 +1,7 @@
+{"id":"orders/refund","output":"manual"}
+{"id":"inbox/urgent","output":"priority"}
+{"id":"inbox/receipt","output":{"review":false,"folder":"receipts"}}
+{"id":"math/tax","output":8.12}
+{"id":"notes/actions","output":["file","archive"]}
+{"id":"support/hours","output":"Open from 09:00 to 18:00."}
+{"id":"receipts/total","error":"synthetic adapter timeout"}

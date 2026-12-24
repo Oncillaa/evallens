@@ -1,0 +1,7 @@
+{"id":"inbox/urgent","output":"normal"}
+{"id":"support/hours","output":"Weekdays, 09:00 to 18:00."}
+{"id":"inbox/receipt","output":{"folder":"receipts","review":false}}
+{"id":"math/tax","output":8.11}
+{"id":"orders/refund","error":"synthetic export error"}
+{"id":"receipts/total","output":19.99}
+{"id":"help/contact","output":"Use the help desk."}

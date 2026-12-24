@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>EvalLens | Run comparison</title><style>
+:root{color-scheme:light dark;--paper:#f6f7f8;--card:#fff;--ink:#17263a;--sub:#435467;--line:#c6d0dc}
+@media(prefers-color-scheme:dark){:root{--paper:#0e1620;--card:#182330;--ink:#e7edf4;--sub:#b0c1d5;--line:#3a495b}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:970px;margin:auto;padding:3rem 1rem}header{border-top:5px solid #578abc;padding:1rem 0}
+h1{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:.4rem 0}
+label,.muted,.kicker{color:var(--sub)}.kicker{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1.2rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem 1rem}
+.card strong{display:block;font:600 1.65rem ui-monospace,monospace}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;background:var(--card)}
+th,td{font-size:.9rem;border-bottom:1px solid var(--line);padding:.55rem .65rem}
+th{white-space:nowrap}td:first-child{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+td b{white-space:nowrap}footer{margin-top:1.5rem;color:var(--sub);font-size:.86rem}
+</style></head>
+<body><main><header><span class="kicker">EvalLens · Offline report</span><h1>Run comparison</h1>
+<p>Same 8 reference cases. Two runs. What changed?</p></header>
+<section class="cards" aria-label="Score summary"><div class="card"><span>Baseline passed</span><strong>5</strong></div><div class="card"><span>Candidate passed</span><strong>5</strong></div><div class="card"><span>Regressions</span><strong>3</strong></div><div class="card"><span>Fixes</span><strong>3</strong></div></section>
+<p>Candidate: 1 mismatched · 1 errors · 1 missing.</p>
+<h2>Case ledger</h2><p class="muted">Regressions first. Showing 8 of 8; JSON and CSV include every case.</p>
+<div class="scroll"><table><thead><tr><th>Case</th><th>Rule</th><th>Baseline</th><th>Candidate</th><th>Change</th></tr></thead>
+<tbody><tr><td>inbox/urgent</td><td>exact</td><td>pass</td><td>fail</td><td><b>Regression</b></td></tr><tr><td>notes/actions</td><td>exact</td><td>pass</td><td>missing</td><td><b>Regression</b></td></tr><tr><td>orders/refund</td><td>exact</td><td>pass</td><td>error</td><td><b>Regression</b></td></tr><tr><td>math/tax</td><td>number</td><td>fail</td><td>pass</td><td><b>Fix</b></td></tr><tr><td>receipts/total</td><td>number</td><td>error</td><td>pass</td><td><b>Fix</b></td></tr><tr><td>help/contact</td><td>contains</td><td>missing</td><td>pass</td><td><b>Fix</b></td></tr><tr><td>inbox/receipt</td><td>exact</td><td>pass</td><td>pass</td><td><b>Still passing</b></td></tr><tr><td>support/hours</td><td>contains</td><td>pass</td><td>pass</td><td><b>Still passing</b></td></tr></tbody></table></div>
+<footer>These checks measure agreement with your rules, not factual accuracy. Outputs and error details are omitted; case IDs are visible.</footer>
+</main></body></html>

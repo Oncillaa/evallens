@@ -1,0 +1,8 @@
+{"id":"inbox/urgent","expected":"priority"}
+{"id":"inbox/receipt","expected":{"folder":"receipts","review":false}}
+{"id":"support/hours","rule":"contains","expected":"09:00"}
+{"id":"math/tax","rule":"number","expected":8.10,"atol":0.01}
+{"id":"notes/actions","expected":["file","archive"]}
+{"id":"orders/refund","expected":"manual"}
+{"id":"receipts/total","rule":"number","expected":19.99,"atol":0}
+{"id":"help/contact","rule":"contains","expected":"help desk"}
