@@ -1,7 +1,22 @@
+![Oncilla Midnight • evallens](docs/header.svg)
+
 # EvalLens
 [Русский](README.ru.md) · Python 3.10+ · MIT · no runtime dependencies
 
 A green average can hide a broken case. Compare two saved sets of model or agent outputs against the same assertions, locally, without running either model again. In the example both runs pass **5 of 8** cases, yet three previously passing cases broke.
+
+## Report preview
+
+![EvalLens desktop report with the actual eight-case synthetic comparison](docs/report-desktop.png)
+
+The offline report shows pass rates, outcome distributions and case transitions. Its case ledger includes CSS-only filters for regressions, fixes, and unchanged cases. The counts come from the comparison itself; no model requests, scripts or external assets are used.
+
+<details>
+<summary>Mobile preview — regressions filter active</summary>
+
+<img src="docs/report-mobile.png" width="300" alt="Mobile report with three regressions filtered from the eight-case comparison">
+
+</details>
 
 ## Try it
 From the repository root, no install or credentials required:
@@ -10,7 +25,7 @@ From the repository root, no install or credentials required:
 python -m evallens examples/cases.jsonl examples/baseline.jsonl examples/candidate.jsonl --gate none --out reports-demo
 ```
 
-Open `reports-demo/index.html` in your browser, or download the [example report](examples/demo-report.html) generated from the included fixtures. The demo flags `inbox/urgent` (wrong label), `notes/actions` (absent), and `orders/refund` (run error). `report.json` includes summary and all per-case outcomes, and `cases.csv` is the complete flat ledger. Use a new directory each time; existing reports are never replaced. The terminal prints the top 12 cases; the static HTML displays the top 250, regressions first. Neither uses external assets. Windows: use `py -m evallens` if Python is available via the launcher.
+Open `reports-demo/index.html` in your browser, or download the [example report](examples/demo-report.html) generated from the included fixtures. The demo flags `inbox/urgent` (wrong label), `notes/actions` (absent), and `orders/refund` (run error). `report.json` includes summary and all per-case outcomes, and `cases.csv` is the complete flat ledger. Use a new directory each time; existing reports are never replaced. The terminal prints the top 12 cases; the static HTML displays the top 250, regressions first. The interactive ledger filters this preview, while the summary includes every case. Neither uses external assets. Windows: use `py -m evallens` if Python is available via the launcher.
 
 ## Bring your own runs
 A UTF-8 JSON object per line. Order is irrelevant for matching; machine reports preserve gold-file order. Use anonymous stable IDs: one to 96 ASCII characters, starting with a letter/digit, followed by letters, digits or `_ . / : -`. Each ID may occur once per file.
@@ -43,3 +58,11 @@ No regex, model calls, fuzzy matching or automatic field coercion. Limits per fi
 [Stack Overflow's developer survey](https://survey.stackoverflow.co/2026/ai/data/ai-trust) documents conditional trust in model outputs. [OpenAI's evaluation migration guide](https://developers.openai.com/api/docs/guides/evals) recommends comparing individual results to hand-checked expectations. This tool addresses that narrow verification step for previously exported runs; neither source establishes demand for this particular project.
 
 Run the offline test suite: `python -m unittest discover -s tests -v`. Project packaging is optional; from a checkout you can always run the module directly.
+
+Optional browser smoke tests use a development-only Playwright installation and a local Chromium executable:
+
+```sh
+python tests/browser_smoke.py --chromium /path/to/chromium
+```
+
+Add `--screenshots` to refresh both documentation screenshots from the synthetic fixtures. The smoke checks validate all filters, keyboard navigation, horizontal overflow and the absence of HTTP requests on desktop and mobile.

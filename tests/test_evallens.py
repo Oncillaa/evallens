@@ -125,6 +125,23 @@ class Cases(unittest.TestCase):
             self.assertNotIn("synthetic adapter timeout", file.read_text(encoding="utf-8"))
             self.assertNotIn("Weekdays, 09:00", file.read_text(encoding="utf-8"))
 
+    def test_html_report_facets_and_real_transition_counts(self):
+        page = html_page(compare(*DEMO))
+        self.assertIn("Same pass count, different cases.", page)
+        self.assertIn('for="view-regressed">Regressions<span>3</span>', page)
+        self.assertIn('for="view-fixed">Fixes<span>3</span>', page)
+        self.assertEqual(page.count('class="case-row regressed"'), 3)
+        self.assertEqual(page.count('class="case-row fixed"'), 3)
+        self.assertIn("No unchanged nonpassing cases in this preview", page)
+        self.assertIn("default-src 'none'", page)
+
+    def test_html_escapes_case_labels(self):
+        result = compare(*DEMO)
+        result["cases"][0]["id"] = "<img src=x onerror=alert(1)>"
+        page = html_page(result)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
+        self.assertNotIn("<img src=x", page)
+
     def test_cli_gates(self):
         self.assertEqual(self.cli(*DEMO), 1)
         self.assertEqual(self.cli(*DEMO, "--gate", "none"), 0)
