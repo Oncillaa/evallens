@@ -1,5 +1,7 @@
 ![Oncilla Midnight • evallens](docs/header.svg)
 
+**[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/evallens/index.html)** · **[Скачать релиз v0.1.0](https://github.com/Oncillaa/evallens/releases/tag/v0.1.0)** · [Автоматические тесты](https://github.com/Oncillaa/evallens/actions/workflows/test.yml)
+
 # EvalLens
 [English](README.md) · Python 3.10+ · MIT
 
