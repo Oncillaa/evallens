@@ -36,7 +36,7 @@ def console(result, limit=12):
 
 
 STYLE = """
-:root{color-scheme:dark;--bg:#0a0e16;--panel:#101722;--panel-2:#121c2d;--ink:#f0f3f9;--muted:#a1aec2;--line:#263449;--blue:#59a5fa;--green:#73e0b0;--red:#ff9b9b;--amber:#f7ce84;--grey:#a3b4cf;--mono:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
+:root{color-scheme:dark;--bg: #0a1119;--panel: #0f1923;--panel-2:#121c2d;--ink: #edf4f5;--muted: #bbcbd1;--line: #344d59;--blue: #a4d6e0;--green:#73e0b0;--red:#ff9b9b;--amber: #e8bc83;--grey:#a3b4cf;--mono:ui-monospace,SFMono-Regular,Consolas,Liberation Mono,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{width:min(100%,1176px);margin:auto;padding:28px 34px 40px}
@@ -96,6 +96,23 @@ footer span:first-child{max-width:780px}.version-tag{font:10px var(--mono);white
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:720px){main{padding:19px 15px 24px}.topbar{margin-bottom:20px}.hero{align-items:flex-start;flex-direction:column;gap:6px}.scope{display:none}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px 12px}.metric-main{font-size:30px}.charts{grid-template-columns:1fr;margin-bottom:20px}.panel{padding:13px}.ledger-header{align-items:flex-start;flex-direction:column;gap:3px}.filters{gap:4px}.filters label{padding:5px 7px;font-size:10px}.table-wrap{border-radius:7px}footer{flex-direction:column;gap:5px}}
 @media(max-width:550px){table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.case-row{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;padding:0 11px 8px;border-bottom:1px solid var(--line)}.case-row td{display:block;border:0;padding:4px 0}.case-row td:first-child{grid-column:1/-1;padding:11px 0 4px;box-shadow:none!important;font-size:13px}.case-row.regressed::before,.case-row.fixed::before{content:"";position:absolute;top:10px;left:0;bottom:10px;width:3px;background:var(--red);border-radius:0 2px 2px 0}.case-row.fixed::before{background:var(--green)}.case-row td:nth-child(2){grid-column:1/-1;font-size:11px}.case-row td:nth-child(n+3)::before{content:attr(data-col);display:block;text-transform:uppercase;letter-spacing:.04em;font:9px var(--mono);color:var(--muted);margin-bottom:2px}.case-row td:last-child{grid-column:1/-1}.case-row td:last-child::before{display:inline;margin-right:8px}.empty td{display:block}.empty{width:100%}.panel-note{font-size:9px}.legend{gap:6px 10px}#view-regressed:checked~.table-wrap .empty.regressed,#view-fixed:checked~.table-wrap .empty.fixed,#view-still_pass:checked~.table-wrap .empty.still_pass,#view-still_nonpass:checked~.table-wrap .empty.still_nonpass{display:block}}
+
+/* ONCILLA / Night Lab */
+@media screen {
+  html { isolation: isolate; background: #0a1119; }
+  body { background: transparent; }
+  header.top, header:not(.hero), .top {
+    background: rgba(9, 17, 26, .91);
+    border-color: #344d59;
+  }
+  h1 { color: #edf4f5; font-weight: 780; letter-spacing: -.045em; }
+  .eyebrow, .kicker { color: #a4d6e0; }
+  :focus-visible { outline: 2px solid #d5faff; outline-offset: 3px; }
+}
+
+@media screen {
+  html { background: linear-gradient(135deg, #0a1119 30%, #112530) fixed; }
+}
 """
 
 

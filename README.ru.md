@@ -1,4 +1,4 @@
-![EvalLens — Oncilla Digital Archive, illustrative cover](docs/brand/cover.jpg)
+![EvalLens · ONCILLA Night Lab](docs/brand/cover.jpg)
 
 **[Интерактивный демонстрационный отчёт](https://oncillaa.github.io/evallens/index.html)** · **[Скачать релиз v0.1.0](https://github.com/Oncillaa/evallens/releases/tag/v0.1.0)** · [Автоматические тесты](https://github.com/Oncillaa/evallens/actions/workflows/test.yml)
 
